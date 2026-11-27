@@ -1,0 +1,40 @@
+{
+  "browsers": {
+    "chrome-personal": {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "arguments": [
+        "--user-data-dir=D:\\Chrome\\personal",
+        "--profile-directory=Default"
+      ]
+    },
+    "chrome-business": {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "arguments": [
+        "--user-data-dir=D:\\Chrome\\business",
+        "--profile-directory=Default"
+      ]
+    },
+    "edge-profile2": {
+      "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "arguments": ["--profile-directory=Profile 2"]
+    }
+  },
+  "rules": [
+    {
+      "url": "https://ja.wikipedia.org/wiki/ビジネス",
+      "match": "prefix",
+      "browser": "chrome-business"
+    },
+    {
+      "url": "https://ja.wikipedia.org/",
+      "match": "prefix",
+      "browser": "chrome-personal"
+    },
+    {
+      "url": "https://www.bing.com/",
+      "match": "exact",
+      "browser": "edge-profile2"
+    }
+  ],
+  "defaultBrowser": "chrome-personal"
+}

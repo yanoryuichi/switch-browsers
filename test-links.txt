@@ -1,0 +1,99 @@
+Switch Browsers の動作確認
+==========================
+
+準備
+
+1. 末尾の JSON を SwitchBrowsers.exe と同じフォルダーに
+   switch-browsers.json として保存します。既存の設定がある場合は先にバックアップし、
+   ブラウザの実行ファイルとプロファイルのパスはテストする PC に合わせます。
+2. Register-SwitchBrowsers.ps1 で登録し、Windows の設定で
+   HTTP と HTTPS の既定のアプリに Switch Browsers を選びます。
+
+テスト手順
+
+1. 下の URL を1行コピーします。
+2. Win+R で「ファイル名を指定して実行」を開き、URL を貼り付けて Enter を押します。
+3. 開いたブラウザとプロファイルが「期待する設定名」に対応しているか確認します。
+
+ブラウザ内でリンクをクリックすると、そのブラウザで開くことがあります。
+Windows の既定のアプリを経由するテストには Win+R を使います。
+
+テスト URL
+
+1. 日本語版 Wikipedia の個別ルールがサイト全体のルールより優先される
+https://ja.wikipedia.org/wiki/ビジネス
+期待する設定名: chrome-business
+
+2. 日本語のパスをパーセントエンコードした同じページ
+https://ja.wikipedia.org/wiki/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9
+期待する設定名: chrome-business
+
+3. パスの先頭が似ている別の記事
+https://ja.wikipedia.org/wiki/ビジネスマン
+期待する設定名: chrome-personal（日本語版 Wikipedia 全体のルール）
+
+4. ルールにないホスト（英語版 Wikipedia）
+https://en.wikipedia.org/wiki/Main_Page
+期待する設定名: chrome-personal（既定）
+
+5. Bing のトップページに完全一致
+https://www.bing.com/
+期待する設定名: edge-profile2
+
+6. クエリとフラグメントを付けた完全一致
+https://www.bing.com/?setlang=ja#top
+期待する設定名: edge-profile2
+
+7. 完全一致ルールと異なるパス（Bing 画像検索）
+https://www.bing.com/images
+期待する設定名: chrome-personal（既定）
+
+8. Bing のトップページの HTTP 版
+http://www.bing.com/
+期待する設定名: chrome-personal（既定）
+振り分けはブラウザが HTTPS にリダイレクトする前の URL で決まります。
+
+設定例
+
+以下の { から最後の } までを switch-browsers.json にコピーします。
+
+{
+  "browsers": {
+    "chrome-personal": {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "arguments": [
+        "--user-data-dir=D:\\Chrome\\personal",
+        "--profile-directory=Default"
+      ]
+    },
+    "chrome-business": {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "arguments": [
+        "--user-data-dir=D:\\Chrome\\business",
+        "--profile-directory=Default"
+      ]
+    },
+    "edge-profile2": {
+      "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "arguments": ["--profile-directory=Profile 2"]
+    }
+  },
+  "rules": [
+    {
+      "url": "https://ja.wikipedia.org/wiki/ビジネス",
+      "match": "prefix",
+      "browser": "chrome-business"
+    },
+    {
+      "url": "https://ja.wikipedia.org/",
+      "match": "prefix",
+      "browser": "chrome-personal"
+    },
+    {
+      "url": "https://www.bing.com/",
+      "match": "exact",
+      "browser": "edge-profile2"
+    }
+  ],
+  "defaultBrowser": "chrome-personal"
+}
