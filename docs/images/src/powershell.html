@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+body { width: 1000px; height: 420px; padding: 20px; }
+.win { height: 380px; background: #0c0c0c; }
+.titlebar { background: #1f1f1f; }
+.tab { background: #0c0c0c; height: 32px; margin-top: 8px; padding: 0 14px; border-radius: 6px 6px 0 0; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.term { padding: 14px 18px; font-family: "Cascadia Mono", Consolas, "MS Gothic", monospace; font-size: 14px; line-height: 1.55; color: #cccccc; white-space: pre; }
+.p { color: #cccccc; } .c { color: #f9f1a5; } .a { color: #9a9a9a; } .o { color: #e5e5e5; } .cm { color: #6a9955; }
+</style></head><body>
+<div class="win">
+  <div class="titlebar"><div class="tab">PowerShell</div><span class="sp"></span><div class="btns"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="term"><span class="cm"># 1. ビルド</span>
+<span class="p">PS C:\Tools\switch-browsers&gt; </span><span class="c">powershell.exe</span> <span class="a">-NoProfile -ExecutionPolicy Bypass -File</span> .\Build-SwitchBrowsers.ps1
+<span class="o">Built C:\Tools\switch-browsers\SwitchBrowsers.exe</span>
+
+<span class="cm"># 2. 設定ファイルを用意して編集</span>
+<span class="p">PS C:\Tools\switch-browsers&gt; </span><span class="c">Copy-Item</span> .\switch-browsers.example.json .\switch-browsers.json
+
+<span class="cm"># 3. URL を直接渡して動作確認</span>
+<span class="p">PS C:\Tools\switch-browsers&gt; </span><span class="c">.\SwitchBrowsers.exe</span> 'https://app.slack.com/client'
+
+<span class="cm"># 4. Windows に登録</span>
+<span class="p">PS C:\Tools\switch-browsers&gt; </span><span class="c">powershell.exe</span> <span class="a">-NoProfile -ExecutionPolicy Bypass -File</span> .\Register-SwitchBrowsers.ps1
+<span class="o">Registered Switch Browsers. In Settings &gt; Apps &gt; Default apps, assign HTTP and HTTPS to Switch Browsers.</span>
+<span class="p">PS C:\Tools\switch-browsers&gt; </span><span style="background:#ccc">&nbsp;</span></div>
+</div>
+</body></html>

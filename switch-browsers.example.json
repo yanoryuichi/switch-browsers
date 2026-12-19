@@ -3,37 +3,57 @@
     "chrome-personal": {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       "arguments": [
-        "--user-data-dir=D:\\Chrome\\personal",
+        "--user-data-dir=D:\\Browsers\\personal",
         "--profile-directory=Default"
       ]
     },
-    "chrome-business": {
+    "chrome-work": {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       "arguments": [
-        "--user-data-dir=D:\\Chrome\\business",
+        "--user-data-dir=D:\\Browsers\\work",
         "--profile-directory=Default"
       ]
     },
-    "edge-profile2": {
+    "edge-study": {
       "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
       "arguments": ["--profile-directory=Profile 2"]
     }
   },
   "rules": [
     {
-      "url": "https://ja.wikipedia.org/wiki/ビジネス",
+      "url": "https://app.slack.com/",
       "match": "prefix",
-      "browser": "chrome-business"
+      "browser": "chrome-work"
     },
     {
-      "url": "https://ja.wikipedia.org/",
+      "url": "https://teams.microsoft.com/",
+      "match": "prefix",
+      "browser": "chrome-work"
+    },
+    {
+      "url": "https://www.udemy.com/",
+      "match": "prefix",
+      "browser": "edge-study"
+    },
+    {
+      "url": "https://www.coursera.org/",
+      "match": "prefix",
+      "browser": "edge-study"
+    },
+    {
+      "url": "https://www.youtube.com/@TEDEd",
+      "match": "prefix",
+      "browser": "edge-study"
+    },
+    {
+      "url": "https://www.youtube.com/",
       "match": "prefix",
       "browser": "chrome-personal"
     },
     {
-      "url": "https://www.bing.com/",
-      "match": "exact",
-      "browser": "edge-profile2"
+      "url": "https://www.amazon.co.jp/",
+      "match": "prefix",
+      "browser": "chrome-personal"
     }
   ],
   "defaultBrowser": "chrome-personal"

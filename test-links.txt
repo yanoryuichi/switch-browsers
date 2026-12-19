@@ -20,36 +20,56 @@ Windows の既定のアプリを経由するテストには Win+R を使いま�
 
 テスト URL
 
-1. 日本語版 Wikipedia の個別ルールがサイト全体のルールより優先される
-https://ja.wikipedia.org/wiki/ビジネス
-期待する設定名: chrome-business
+1. 仕事用のチャット（Slack）
+https://app.slack.com/client
+期待する設定名: chrome-work
 
-2. 日本語のパスをパーセントエンコードした同じページ
-https://ja.wikipedia.org/wiki/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9
-期待する設定名: chrome-business
+2. 仕事用の会議（Teams）
+https://teams.microsoft.com/l/meetup-join/example
+期待する設定名: chrome-work
 
-3. パスの先頭が似ている別の記事
-https://ja.wikipedia.org/wiki/ビジネスマン
-期待する設定名: chrome-personal（日本語版 Wikipedia 全体のルール）
+3. 勉強用の講座（Udemy）
+https://www.udemy.com/course/example/
+期待する設定名: edge-study
 
-4. ルールにないホスト（英語版 Wikipedia）
-https://en.wikipedia.org/wiki/Main_Page
+4. 勉強用の講座（Coursera）
+https://www.coursera.org/learn/example
+期待する設定名: edge-study
+
+5. YouTube の個別ルールが YouTube 全体のルールより優先される
+https://www.youtube.com/@TEDEd
+期待する設定名: edge-study
+
+6. 個別ルールの下位パス
+https://www.youtube.com/@TEDEd/videos
+期待する設定名: edge-study
+
+7. パスの先頭が似ている別のチャンネル
+https://www.youtube.com/@TEDEdition
+期待する設定名: chrome-personal（YouTube 全体のルール）
+
+8. YouTube の動画
+https://www.youtube.com/watch?v=example
+期待する設定名: chrome-personal（YouTube 全体のルール）
+
+9. 個人用のショッピング（Amazon）
+https://www.amazon.co.jp/
+期待する設定名: chrome-personal
+
+10. クエリとフラグメントを付けた URL
+https://www.youtube.com/@TEDEd?sub=1#top
+期待する設定名: edge-study
+
+11. ホストが異なる URL（www なし）
+https://udemy.com/
 期待する設定名: chrome-personal（既定）
 
-5. Bing のトップページに完全一致
-https://www.bing.com/
-期待する設定名: edge-profile2
-
-6. クエリとフラグメントを付けた完全一致
-https://www.bing.com/?setlang=ja#top
-期待する設定名: edge-profile2
-
-7. 完全一致ルールと異なるパス（Bing 画像検索）
-https://www.bing.com/images
+12. ルールにないホスト
+https://example.com/
 期待する設定名: chrome-personal（既定）
 
-8. Bing のトップページの HTTP 版
-http://www.bing.com/
+13. HTTPS のルールと異なる HTTP 版
+http://www.udemy.com/
 期待する設定名: chrome-personal（既定）
 振り分けはブラウザが HTTPS にリダイレクトする前の URL で決まります。
 
@@ -62,37 +82,57 @@ http://www.bing.com/
     "chrome-personal": {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       "arguments": [
-        "--user-data-dir=D:\\Chrome\\personal",
+        "--user-data-dir=D:\\Browsers\\personal",
         "--profile-directory=Default"
       ]
     },
-    "chrome-business": {
+    "chrome-work": {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       "arguments": [
-        "--user-data-dir=D:\\Chrome\\business",
+        "--user-data-dir=D:\\Browsers\\work",
         "--profile-directory=Default"
       ]
     },
-    "edge-profile2": {
+    "edge-study": {
       "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
       "arguments": ["--profile-directory=Profile 2"]
     }
   },
   "rules": [
     {
-      "url": "https://ja.wikipedia.org/wiki/ビジネス",
+      "url": "https://app.slack.com/",
       "match": "prefix",
-      "browser": "chrome-business"
+      "browser": "chrome-work"
     },
     {
-      "url": "https://ja.wikipedia.org/",
+      "url": "https://teams.microsoft.com/",
+      "match": "prefix",
+      "browser": "chrome-work"
+    },
+    {
+      "url": "https://www.udemy.com/",
+      "match": "prefix",
+      "browser": "edge-study"
+    },
+    {
+      "url": "https://www.coursera.org/",
+      "match": "prefix",
+      "browser": "edge-study"
+    },
+    {
+      "url": "https://www.youtube.com/@TEDEd",
+      "match": "prefix",
+      "browser": "edge-study"
+    },
+    {
+      "url": "https://www.youtube.com/",
       "match": "prefix",
       "browser": "chrome-personal"
     },
     {
-      "url": "https://www.bing.com/",
-      "match": "exact",
-      "browser": "edge-profile2"
+      "url": "https://www.amazon.co.jp/",
+      "match": "prefix",
+      "browser": "chrome-personal"
     }
   ],
   "defaultBrowser": "chrome-personal"
