@@ -1,0 +1,16 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo UI", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+.win { background: #202020; border: 1px solid #3a3a3a; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+.titlebar { height: 40px; display: flex; align-items: center; padding: 0 0 0 16px; font-size: 12px; color: #e6e6e6; gap: 10px; }
+.titlebar .sp { flex: 1; }
+.titlebar .btns { display: flex; }
+.titlebar .btns span { width: 46px; height: 40px; display: grid; place-items: center; color: #ccc; font-size: 13px; }
+.ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; flex: none; }
+.ico.edge { background: linear-gradient(135deg, #0c59a4, #2dc5a8); }
+.ico.chrome { background: conic-gradient(#d8453b 0 120deg, #f3b72a 120deg 240deg, #2f9e57 240deg 360deg); position: relative; }
+.ico.chrome::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #4a8af4; border: 3px solid #fff; position: absolute; }
+.ico.sb { border-radius: 6px; background: #f3f3f3; position: relative; overflow: hidden; }
+.ico.sb::before { content: ""; position: absolute; left: 5px; top: 7px; width: 22px; height: 18px; background: #1976d2; border-radius: 2px; }
+.ico.sb::after { content: ""; position: absolute; left: 5px; top: 7px; width: 7px; height: 18px; background: #64b5f6; }
+.note { position: absolute; font-size: 11px; color: #9a9a9a; }

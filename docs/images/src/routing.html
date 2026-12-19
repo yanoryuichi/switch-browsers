@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+body { width: 1240px; height: 700px; padding: 20px; color: #1f2328; }
+.board { position: relative; width: 1200px; height: 660px; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; }
+.abs { position: absolute; }
+.colh { font-size: 25px; font-weight: 700; color: #1f2328; }
+.colh small { display: block; font-size: 19px; font-weight: 400; color: #57606a; margin-top: 4px; }
+.app { width: 400px; height: 170px; border: 1px solid #d0d7de; border-radius: 8px; background: #f6f8fa; overflow: hidden; }
+.app .bar { height: 46px; background: #eaeef2; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 21px; font-weight: 700; color: #424a53; }
+.link { position: absolute; left: 10px; width: 380px; height: 50px; background: #fff; border: 1px solid #d0d7de; border-left: 7px solid; border-radius: 6px; display: flex; align-items: center; padding: 0 8px 0 12px; font-family: Consolas, monospace; font-size: 20px; color: #0969da; }
+.link .u { text-decoration: underline; }
+.link .k { margin-left: auto; font-family: "Yu Gothic UI", sans-serif; font-size: 19px; text-decoration: none; font-weight: 700; padding: 2px 10px; border-radius: 14px; color: #fff; }
+.p { border-left-color: #1a7f37 !important; } .w { border-left-color: #0969da !important; } .s { border-left-color: #bc4c00 !important; }
+.kp { background: #1a7f37; } .kw { background: #0969da; } .ks { background: #bc4c00; }
+.hub { left: 490px; top: 225px; width: 220px; height: 230px; background: #24292f; color: #fff; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.hub .ico.sb { width: 48px; height: 48px; }
+.hub .ico.sb::before { left: 8px; top: 11px; width: 32px; height: 26px; } .hub .ico.sb::after { left: 8px; top: 11px; width: 11px; height: 26px; }
+.hub b { font-size: 24px; } .hub small { font-size: 19px; color: #d0d7de; line-height: 1.45; }
+.br { width: 410px; height: 150px; border: 3px solid; border-radius: 10px; background: #fff; padding: 16px 18px; }
+.br .top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.br .tag { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.br .name { font-size: 20px; color: #424a53; }
+.br .ico { width: 48px; height: 48px; font-size: 22px; }
+.br .ico.chrome::after { width: 16px; height: 16px; }
+.br .opt { font-size: 19px; color: #57606a; }
+.br .opt code { font-family: Consolas, monospace; font-size: 20px; color: #1f2328; margin-left: 8px; }
+.bp { border-color: #1a7f37; } .bp .tag { color: #1a7f37; }
+.bw { border-color: #0969da; } .bw .tag { color: #0969da; }
+.bs { border-color: #bc4c00; } .bs .tag { color: #bc4c00; }
+svg { position: absolute; left: 0; top: 0; }
+</style></head><body>
+<div class="board">
+<svg width="1200" height="660"><defs>
+<marker id="ap" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1a7f37"/></marker>
+<marker id="aw" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0969da"/></marker>
+<marker id="as" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#bc4c00"/></marker>
+</defs>
+<g fill="none" stroke-width="3" opacity=".9">
+<path d="M440,180 C465,180 465,300 490,300" stroke="#1a7f37"/>
+<path d="M440,238 C465,238 465,340 490,340" stroke="#0969da"/>
+<path d="M440,364 C465,364 465,380 490,380" stroke="#bc4c00"/>
+<path d="M440,422 C465,422 465,340 490,340" stroke="#0969da"/>
+<path d="M440,548 C465,548 465,300 490,300" stroke="#1a7f37"/>
+<path d="M440,606 C465,606 465,380 490,380" stroke="#bc4c00"/>
+<path d="M710,300 C735,300 735,185 764,185" stroke="#1a7f37" marker-end="url(#ap)"/>
+<path d="M710,340 C735,340 735,365 764,365" stroke="#0969da" marker-end="url(#aw)"/>
+<path d="M710,380 C735,380 735,545 764,545" stroke="#bc4c00" marker-end="url(#as)"/>
+</g></svg>
+
+<div class="abs colh" style="left:40px;top:18px">① メールなどのリンクを開く<small>URL を開くアプリなら何でも OK</small></div>
+<div class="abs colh" style="left:775px;top:18px">② 用途別のブラウザで開く<small>ユーザーデータ／プロファイルで用意</small></div>
+
+<div class="abs app" style="left:40px;top:104px"><div class="bar">✉ メールソフト</div>
+ <div class="link p" style="top:51px"><span class="u">amazon.co.jp/…</span><span class="k kp">個人用</span></div>
+ <div class="link w" style="top:109px"><span class="u">teams.microsoft.com/…</span><span class="k kw">仕事用</span></div></div>
+<div class="abs app" style="left:40px;top:288px"><div class="bar">📝 テキストエディタ</div>
+ <div class="link s" style="top:51px"><span class="u">udemy.com/course/…</span><span class="k ks">勉強用</span></div>
+ <div class="link w" style="top:109px"><span class="u">app.slack.com/…</span><span class="k kw">仕事用</span></div></div>
+<div class="abs app" style="left:40px;top:472px"><div class="bar">📄 PDF・ドキュメント</div>
+ <div class="link p" style="top:51px"><span class="u">youtube.com/watch…</span><span class="k kp">個人用</span></div>
+ <div class="link s" style="top:109px"><span class="u">coursera.org/learn/…</span><span class="k ks">勉強用</span></div></div>
+
+<div class="abs hub"><div class="ico sb"></div><b>Switch Browsers</b><small>URL をルールと<br>照合して振り分け</small></div>
+
+<div class="abs br bp" style="left:770px;top:110px"><div class="top"><div class="ico chrome"></div><div><div class="tag">個人用</div><div class="name">Google Chrome</div></div></div>
+ <div class="opt">ユーザーデータ<code>D:\Browsers\personal</code></div></div>
+<div class="abs br bw" style="left:770px;top:290px"><div class="top"><div class="ico chrome"></div><div><div class="tag">仕事用</div><div class="name">Google Chrome</div></div></div>
+ <div class="opt">ユーザーデータ<code>D:\Browsers\work</code></div></div>
+<div class="abs br bs" style="left:770px;top:470px"><div class="top"><div class="ico edge">e</div><div><div class="tag">勉強用</div><div class="name">Microsoft Edge</div></div></div>
+ <div class="opt">プロファイル<code>Profile 2</code></div></div>
+</div>
+</body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+body { width: 1000px; height: 640px; padding: 20px; }
+.win { height: 600px; position: relative; }
+.content { padding: 8px 40px; }
+h1 { font-size: 28px; font-weight: 600; margin-bottom: 22px; }
+h1 .crumb { color: #a8a8a8; font-weight: 400; }
+.label { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.search { width: 300px; height: 34px; border-radius: 4px; background: #2d2d2d; border-bottom: 2px solid #4cc2ff; padding: 0 12px; display: flex; align-items: center; font-size: 14px; margin-bottom: 8px; }
+.row { height: 66px; background: #2b2b2b; border-radius: 4px; display: flex; align-items: center; padding: 0 18px; gap: 16px; margin-bottom: 4px; }
+.row .t { font-size: 14px; } .row .s { font-size: 12px; color: #c5c5c5; } .row .ext { margin-left: auto; color: #ccc; }
+.dim { position: absolute; inset: 40px 0 0 0; background: rgba(0,0,0,.45); }
+.dlg { position: absolute; left: 300px; top: 150px; width: 400px; background: #2b2b2b; border: 1px solid #454545; border-radius: 8px; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+.dlg .body { padding: 24px 16px 14px; }
+.dlg h2 { font-size: 19px; font-weight: 600; padding: 0 8px 16px; }
+.dlg .cap { font-size: 13px; color: #d6d6d6; padding: 6px 8px 8px; }
+.opt { display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 12px; border-radius: 4px; font-size: 14px; position: relative; }
+.opt.cur::before { content: ""; position: absolute; left: 0; top: 16px; width: 3px; height: 20px; border-radius: 2px; background: #4cc2ff; }
+.opt.sel { background: #3a3a3a; outline: 2px solid #4cc2ff; outline-offset: -2px; }
+.dlg .foot { background: #202020; border-top: 1px solid #3a3a3a; padding: 18px 24px; display: flex; justify-content: flex-end; border-radius: 0 0 8px 8px; }
+.btn { background: #4cc2ff; color: #000; font-size: 14px; padding: 7px 40px; border-radius: 4px; }
+.callout { position: absolute; left: 720px; top: 346px; background: #ffd54f; color: #222; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 14px; }
+.callout::before { content: ""; position: absolute; left: -9px; top: 9px; border: 6px solid transparent; border-right: 6px solid #ffd54f; border-left: none; }
+</style></head><body>
+<div class="win">
+  <div class="titlebar"><span>設定</span><span class="sp"></span><div class="btns"><span>—</span><span>☐</span><span>✕</span></div></div>
+  <div class="content">
+    <h1><span class="crumb">アプリ &nbsp;›&nbsp; </span>既定のアプリ</h1>
+    <div class="label">ファイルの種類またはリンクの種類の既定値を設定する</div>
+    <div class="search">http</div>
+    <div class="row"><div class="ico edge">e</div><div><div class="t">Microsoft Edge</div><div class="s">Microsoft Edge HTML Document</div></div><div class="ext">↗</div></div>
+  </div>
+  <div class="dim"></div>
+  <div class="dlg">
+    <div class="body">
+      <h2>'http' リンクの既定のアプリを選択してください</h2>
+      <div class="cap">既定のアプリ</div>
+      <div class="opt cur"><div class="ico edge">e</div>Microsoft Edge</div>
+      <div class="cap" style="margin-top:6px">おすすめのアプリ</div>
+      <div class="opt"><div class="ico chrome"></div>Google Chrome</div>
+      <div class="opt sel"><div class="ico sb"></div>Switch Browsers</div>
+    </div>
+    <div class="foot"><div class="btn">既定値を設定する</div></div>
+  </div>
+  <div class="callout">Switch Browsers を選ぶ</div>
+</div>
+</body></html>
